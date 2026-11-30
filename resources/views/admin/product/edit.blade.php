@@ -463,14 +463,14 @@
             let data = new FormData(form[0]);
 
             $.ajax({
-                url: "",
+                url: "{{ route('admin.products.update', ':id') }}".replace(':id', '{{ $product->id }}'),
                 method: "POST",
                 data: data,
                 processData: false,
                 contentType: false,
 
                 success: function(response) {
-                    
+
                 },
 
                 error: function(xhr) {
