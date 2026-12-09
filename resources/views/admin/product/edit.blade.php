@@ -203,7 +203,7 @@
                             </div>
                         </div>
                     </div>
-                    <div class="card mb-3">
+                    <div class="card mb-3" id="product-images">
                         <div class="card-header">
                             <h3 class="card-title">Product Image</h3>
                         </div>
@@ -383,7 +383,7 @@
                         <div class="card-body">
                             <div class="col-md-12">
                                 <div class="mb-3 row">
-                                    <button type="submit" class="btn btn-primary mt-3">Create</button>
+                                    <button type="submit" class="btn btn-primary mt-3">Update</button>
                                 </div>
                             </div>
                         </div>

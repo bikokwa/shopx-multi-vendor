@@ -62,6 +62,7 @@ class ProductController extends Controller
 
         return response()->json([
             'id' => $product->id,
+            'redirect_url' => route('admin.products.edit', $product->id) . '#product-images',
             'status' => 'success',
             'message' => 'Product created successfully']);
     }
