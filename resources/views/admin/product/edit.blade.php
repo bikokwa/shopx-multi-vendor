@@ -231,70 +231,9 @@
                             <div class="col-md-12">
                                 <div class="mb-3">
                                     <div class="accordion" id="attribute">
-                                        <div class="accordion-item">
-                                            <div class="accordion-header">
-                                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse-2-default" aria-expanded="false">
-                                                    New Attribute
-                                                    <div class="accordion-button-toggle">
-                                                        <!-- Download SVG icon from http://tabler.io/icons/icon/chevron-down -->
-                                                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-1">
-                                                            <path d="M6 9l6 6l6 -6"></path>
-                                                        </svg>
-                                                    </div>
-                                                </button>
-                                                <span class="delete-btn" style="padding: 5px; background: red; color: white; border-radius: 5px; margin-right: 10px;"><i class="ti ti-trash"></i></span>
-                                            </div>
-                                            <div id="collapse-2-default" class="accordion-collapse collapse" data-bs-parent="#attribute">
-                                                <div class="accordion-body">
-                                                    <div class="row">
-                                                        <div class="col-md-6">
-                                                            <label for="" class="form-label">Name</label>
-                                                            <input type="text" class="form-control" value="">
-                                                        </div>
-                                                        <div class="col-md-6">
-                                                            <label for="" class="form-label">Type</label>
-                                                            <select name="" class="form-control" id="">
-                                                                <option value="text">Text</option>
-                                                                <option value="color">Color</option>
-                                                            </select>
-                                                        </div>
-                                                    </div>
-                                                    <table class="table table-bordered section-table mt-3">
-                                                        <thead>
-                                                            <tr>
-                                                                <th>Label</th>
-                                                                <th class="value-header">Value</th>
-                                                            </tr>
-                                                        </thead>
-                                                        <tbody>
-                                                            <tr>
-                                                                {{-- <td colspan="2">
-                                                                    <div class="d-flex justify-content-between align-items-center">
-                                                                        <input type="text" class="form-control" name="" placeholder="Label">
-                                                                        <span class="review-row-btn ms-2"><i class="ti ti-trash"></i></span>
-                                                                    </div>
-                                                                </td> --}}
-                                                                <td>
-                                                                    <input type="text" class="form-control" name="" placeholder="Label">
-                                                                </td>
-                                                                <td>
-                                                                    <div class="picker">
-                                                                        <input type="hidden" class="color-value" name="" value="">
-                                                                        <span class="review-row-btn ms-2"><i class="ti ti-trash"></i></span>
-                                                                    </div>
-                                                                </td>
-                                                            </tr>
-                                                        </tbody>
-                                                    </table>
-                                                    <div class="mt-2">
-                                                        <button class="btn btn-sm btn-primary" type="button">Add Row</button>
-                                                        <button class="btn btn-sm btn-success" type="button">Save</button>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
+
                                     </div>
-                                    <button class="btn btn-primary mt-3" type="button">Add Attribute</button>
+                                    <button class="btn btn-primary mt-3" type="button" id="add-attribute-btn">Add Attribute</button>
                                 </div>
                             </div>
                         </div>
@@ -473,6 +412,81 @@
 @push('scripts')
 <script src="https://unpkg.com/dropzone@5/dist/min/dropzone.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/sortablejs@1.15.0/Sortable.min.js"></script>
+<script>
+    $(function() {
+        let count = 0;
+        $('#add-attribute-btn').on('click', function() {
+            count++;
+            const collapseId = 'collapse' + count;
+            const headerId = 'header' + count;
+            const accordionItem = `
+                <div class="accordion-item" data-index="${count}">
+                    <div class="accordion-header" id="${headerId}">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#${collapseId}" aria-controls="${collapseId}" aria-expanded="false">
+                            New Attribute #${count}
+                            <div class="accordion-button-toggle">
+                                <!-- Download SVG icon from http://tabler.io/icons/icon/chevron-down -->
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-1">
+                                    <path d="M6 9l6 6l6 -6"></path>
+                                </svg>
+                            </div>
+                        </button>
+                        <span class="delete-btn" style="padding: 5px; background: red; color: white; border-radius: 5px; margin-right: 10px;"><i class="ti ti-trash"></i></span>
+                    </div>
+                    <div id="${collapseId}" class="accordion-collapse collapse" data-bs-parent="#attribute">
+                        <div class="accordion-body">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <label for="" class="form-label">Name</label>
+                                    <input type="text" class="form-control" value="">
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="" class="form-label">Type</label>
+                                    <select name="" class="form-control" id="">
+                                        <option value="text">Text</option>
+                                        <option value="color">Color</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <table class="table table-bordered section-table mt-3">
+                                <thead>
+                                    <tr>
+                                        <th>Label</th>
+                                        <th class="value-header">Value</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        {{-- <td colspan="2">
+                                            <div class="d-flex justify-content-between align-items-center">
+                                                <input type="text" class="form-control" name="" placeholder="Label">
+                                                <span class="review-row-btn ms-2"><i class="ti ti-trash"></i></span>
+                                            </div>
+                                        </td> --}}
+                                        {{-- <td>
+                                            <input type="text" class="form-control" name="" placeholder="Label">
+                                        </td>
+                                        <td>
+                                            <div class="picker">
+                                                <input type="hidden" class="color-value" name="" value="">
+                                                <span class="review-row-btn ms-2"><i class="ti ti-trash"></i></span>
+                                            </div>
+                                        </td> --}}
+                                    </tr>
+                                </tbody>
+                            </table>
+                            <div class="mt-2">
+                                <button class="btn btn-sm btn-primary" type="button">Add Row</button>
+                                <button class="btn btn-sm btn-success" type="button">Save</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            $('#attribute').append(accordionItem);
+        })
+    })
+</script>
 <script>
     $(document).on('change', '.category-check', function() {
         const isChecked = $(this).is(':checked');
