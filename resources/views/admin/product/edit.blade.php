@@ -2,6 +2,7 @@
 
 @push('styles')
 <link rel="stylesheet" href="https://unpkg.com/dropzone@5/dist/min/dropzone.min.css" type="text/css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@simonwep/pickr/dist/themes/classic.min.css"/>
 
 <style>
     /* Add these new styles */
@@ -412,8 +413,64 @@
 @push('scripts')
 <script src="https://unpkg.com/dropzone@5/dist/min/dropzone.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/sortablejs@1.15.0/Sortable.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@simonwep/pickr"></script>
 <script>
     $(function() {
+
+        const pickerInstances = {};
+        let uniqueCounter = 0;
+
+        function generateUniqueId(prefix = 'picker-') {
+            uniqueCounter++;
+            return prefix + uniqueCounter + '-' + Date.now();
+        }
+
+        function createPicker(pickerId, defaultColor, inputSelector) {
+            if (pickerInstances[pickerId]) {
+                pickerInstances[pickerId].destroyAndRemove();
+            }
+
+            const picker = Pickr.create({
+                el: `#${pickerId}`,
+                theme: 'classic',
+                default: defaultColor,
+                components: {
+                    preview: true,
+                    opacity: true,
+                    hue: true,
+                    interaction: {
+                        hex: true,
+                        rgba: true,
+                        input: true,
+                        clear: true,
+                        save: true
+                    }
+                }
+            });
+            picker.on('change', (color) => {
+                const selectedColor = color.toHEXA().toString();
+                $(`#${pickerId}`).css('background-color', selectedColor);
+                $(inputSelector).val(selectedColor);
+            });
+            pickerInstances[pickerId] = picker;
+        }
+
+        function destroyPicker(pickerId) {
+            if (pickerInstances[pickerId]) {
+                pickerInstances[pickerId].destroyAndRemove();
+                delete pickerInstances[pickerId];
+            }
+        }
+
+        function initColorPickersInContainer($container) {
+            $container.find('.color-preview').each(function() {
+                const $this = $(this);
+                const pickerId = $this.attr('id');
+                const currentColor = $this.css('background-color') || '#000000';
+                createPicker(pickerId, currentColor, `input[data-picker-id="${pickerId}"]`);
+            });
+        }
+
         let count = 0;
         $('#add-attribute-btn').on('click', function() {
             count++;
@@ -442,13 +499,13 @@
                                 </div>
                                 <div class="col-md-6">
                                     <label for="" class="form-label">Type</label>
-                                    <select name="" class="form-control" id="">
+                                    <select name="" class="form-control main-type" id="">
                                         <option value="text">Text</option>
                                         <option value="color">Color</option>
                                     </select>
                                 </div>
                             </div>
-                            <table class="table table-bordered section-table mt-3">
+                            <table class="table table-bordered section-table mt-3" style="display: none;">
                                 <thead>
                                     <tr>
                                         <th>Label</th>
@@ -476,7 +533,7 @@
                                 </tbody>
                             </table>
                             <div class="mt-2">
-                                <button class="btn btn-sm btn-primary" type="button">Add Row</button>
+                                <button class="btn btn-sm btn-primary add-row-btn" type="button">Add Row</button>
                                 <button class="btn btn-sm btn-success" type="button">Save</button>
                             </div>
                         </div>
@@ -484,6 +541,48 @@
                 </div>
             `;
             $('#attribute').append(accordionItem);
+        })
+
+        $(document).on('click', '.add-row-btn', function() {
+            const accordionBody = $(this).closest('.accordion-body');
+            const type = accordionBody.find('.main-type').val();
+            const table = accordionBody.find('.section-table');
+            const tbody = table.find('tbody');
+            table.show();
+
+            const pickerId = generateUniqueId();
+            let rowHtml = '';
+            if (type === 'color') {
+                rowHtml = `
+                    <tr>
+                        <td>
+                            <input type="text" class="form-control" name="" placeholder="Label">
+                        </td>
+                        <td>
+                            <div class="d-flex align-items-center gap-2">
+                                <div class="color-preview" id="${pickerId}"></div>
+                                <input type="hidden" class="color-value" data-picker-id="${pickerId}" name="" value="">
+                                <span class="review-row-btn ms-2"><i class="ti ti-trash"></i></span>
+                            </div>
+                        </td>
+                    </tr>
+                `;
+            } else {
+                rowHtml = `
+                    <tr>
+                        <td colspan="2">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <input type="text" class="form-control" name="" placeholder="Label">
+                                <span class="review-row-btn ms-2"><i class="ti ti-trash"></i></span>
+                            </div>
+                        </td>
+                    </tr>
+                `;
+            }
+            tbody.append(rowHtml);
+            if (type === 'color') {
+                createPicker(pickerId, '#000000', `input[data-picker-id="${pickerId}"]`);
+            }
         })
     })
 </script>

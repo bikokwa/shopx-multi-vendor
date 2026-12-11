@@ -35,13 +35,13 @@
                                 </thead>
                                 <tbody>
                                     <tr>
-                                        {{-- <td colspan="2">
+                                        <td colspan="2">
                                             <div class="d-flex justify-content-between align-items-center">
                                                 <input type="text" class="form-control" name="" placeholder="Label">
                                                 <span class="review-row-btn ms-2"><i class="ti ti-trash"></i></span>
                                             </div>
-                                        </td> --}}
-                                        {{-- <td>
+                                        </td>
+                                        <td>
                                             <input type="text" class="form-control" name="" placeholder="Label">
                                         </td>
                                         <td>
@@ -49,7 +49,7 @@
                                                 <input type="hidden" class="color-value" name="" value="">
                                                 <span class="review-row-btn ms-2"><i class="ti ti-trash"></i></span>
                                             </div>
-                                        </td> --}}
+                                        </td>
                                     </tr>
                                 </tbody>
                             </table>
