@@ -625,7 +625,7 @@
                     rowHtml = `
                         <tr>
                             <td>
-                                <input type="text" class="form-control label-input" name="" placeholder="Label">
+                                <input type="text" class="form-control label-input" name="" placeholder="Label" value="${label}">
                             </td>
                             <td>
                                 <div class="d-flex align-items-center gap-2">
@@ -641,7 +641,7 @@
                         <tr>
                             <td colspan="2">
                                 <div class="d-flex justify-content-between align-items-center">
-                                    <input type="text" class="form-control label-input" name="" placeholder="Label">
+                                    <input type="text" class="form-control label-input" name="" placeholder="Label" value="${label}">
                                     <span class="review-row-btn ms-2"><i class="ti ti-trash"></i></span>
                                 </div>
                             </td>
@@ -658,6 +658,15 @@
             } else {
                 table.hide();
             }
+        })
+
+        // deleting attribute
+        $(document).on('click', '.delete-btn', function() {
+            const $accordionItem = $(this).closest('.accordion-item');
+            $accordionItem.find('.color-preview').each(function() {
+                destroyPicker($(this).attr('id'));
+            });
+            $accordionItem.remove();
         })
     })
 </script>
