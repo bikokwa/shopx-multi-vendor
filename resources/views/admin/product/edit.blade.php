@@ -599,6 +599,66 @@
                 $table.hide();
             }
         })
+
+        // rebuilding rows and managing color pickers when type changes
+        $(document).on('change', '.main-type', function() {
+            const accordionBody = $(this).closest('.accordion-body');
+            const type = $(this).val();
+            const table = accordionBody.find('.section-table');
+            const tbody = table.find('tbody');
+            // collect row values and destroy any existing pickers
+            const labels = [];
+            tbody.find('tr').each(function() {
+                const $colorPreview = $(this).find('.color-preview');
+                if ($colorPreview.length) {
+                    destroyPicker($colorPreview.attr('id'));
+                }
+                const labelVal = $(this).find('.label-input').val();
+                labels.push(labelVal || '');
+            })
+            tbody.empty();
+            labels.forEach(label => {
+                const pickerId = generateUniqueId();
+                let rowHtml = '';
+
+                if (type === 'color') {
+                    rowHtml = `
+                        <tr>
+                            <td>
+                                <input type="text" class="form-control label-input" name="" placeholder="Label">
+                            </td>
+                            <td>
+                                <div class="d-flex align-items-center gap-2">
+                                    <div class="color-preview" id="${pickerId}"></div>
+                                    <input type="hidden" class="color-value" data-picker-id="${pickerId}" name="" value="">
+                                    <span class="review-row-btn ms-2"><i class="ti ti-trash"></i></span>
+                                </div>
+                            </td>
+                        </tr>
+                    `;
+                } else {
+                    rowHtml = `
+                        <tr>
+                            <td colspan="2">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <input type="text" class="form-control label-input" name="" placeholder="Label">
+                                    <span class="review-row-btn ms-2"><i class="ti ti-trash"></i></span>
+                                </div>
+                            </td>
+                        </tr>
+                    `;
+                }
+                tbody.append(rowHtml);
+                if (type === 'color') {
+                    createPicker(pickerId, '#000000', `input[data-picker-id="${pickerId}"]`);
+                }
+            })
+            if (labels.length > 0) {
+                table.show();
+            } else {
+                table.hide();
+            }
+        })
     })
 </script>
 <script>
