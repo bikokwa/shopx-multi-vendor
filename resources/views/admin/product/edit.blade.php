@@ -556,7 +556,7 @@
                 rowHtml = `
                     <tr>
                         <td>
-                            <input type="text" class="form-control" name="" placeholder="Label">
+                            <input type="text" class="form-control label-input" name="" placeholder="Label">
                         </td>
                         <td>
                             <div class="d-flex align-items-center gap-2">
@@ -572,7 +572,7 @@
                     <tr>
                         <td colspan="2">
                             <div class="d-flex justify-content-between align-items-center">
-                                <input type="text" class="form-control" name="" placeholder="Label">
+                                <input type="text" class="form-control label-input" name="" placeholder="Label">
                                 <span class="review-row-btn ms-2"><i class="ti ti-trash"></i></span>
                             </div>
                         </td>
@@ -582,6 +582,21 @@
             tbody.append(rowHtml);
             if (type === 'color') {
                 createPicker(pickerId, '#000000', `input[data-picker-id="${pickerId}"]`);
+            }
+        })
+
+        // remove attribute values
+        $(document).on('click', '.review-row-btn', function() {
+            const $row = $(this).closest('tr');
+            const $colorPreview = $row.find('.color-preview');
+            if ($colorPreview.length) {
+                destroyPicker($colorPreview.attr('id'));
+            }
+            const $table = $(this).closest('.section-table');
+            $row.remove();
+            const tbody = $table.find('tbody');
+            if (tbody.children().length === 0) {
+                $table.hide();
             }
         })
     })
