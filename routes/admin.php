@@ -106,6 +106,9 @@ Route::middleware('auth:admin')
     Route::delete('/products/images/{image}', [ProductController::class, 'destroyImage'])->name('products.images.destroy');
     Route::post('/products/images/reorder', [ProductController::class, 'imagesReorder'])->name('products.images.reorder');
 
+    /** Product Attributes Routes */
+    Route::post('/products/attributes/{product}/store', [ProductController::class, 'storeAttributes'])->name('products.attributes.store');
+
     /** Settings Routes */
     Route::get('/settings', [SettingsController::class, 'index'])->name('settings.index');
     Route::put('/settings/general-settings', [SettingsController::class, 'generalSettings'])->name('settings.general');

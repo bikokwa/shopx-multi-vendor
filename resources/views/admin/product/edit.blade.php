@@ -492,50 +492,53 @@
                     </div>
                     <div id="${collapseId}" class="accordion-collapse collapse" data-bs-parent="#attribute">
                         <div class="accordion-body">
-                            <div class="row">
-                                <div class="col-md-6">
-                                    <label for="" class="form-label">Name</label>
-                                    <input type="text" class="form-control" value="">
+                            <form action="" method="POST">
+                                @csrf
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <label for="" class="form-label">Name</label>
+                                        <input type="text" class="form-control" value="" name="attribute_name">
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label for="" class="form-label">Type</label>
+                                        <select name="attribute_type" class="form-control main-type" id="">
+                                            <option value="text">Text</option>
+                                            <option value="color">Color</option>
+                                        </select>
+                                    </div>
                                 </div>
-                                <div class="col-md-6">
-                                    <label for="" class="form-label">Type</label>
-                                    <select name="" class="form-control main-type" id="">
-                                        <option value="text">Text</option>
-                                        <option value="color">Color</option>
-                                    </select>
-                                </div>
-                            </div>
-                            <table class="table table-bordered section-table mt-3" style="display: none;">
-                                <thead>
-                                    <tr>
-                                        <th>Label</th>
-                                        <th class="value-header">Value</th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    <tr>
-                                        {{-- <td colspan="2">
-                                            <div class="d-flex justify-content-between align-items-center">
+                                <table class="table table-bordered section-table mt-3" style="display: none;">
+                                    <thead>
+                                        <tr>
+                                            <th>Label</th>
+                                            <th class="value-header">Value</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            {{-- <td colspan="2">
+                                                <div class="d-flex justify-content-between align-items-center">
+                                                    <input type="text" class="form-control" name="" placeholder="Label">
+                                                    <span class="review-row-btn ms-2"><i class="ti ti-trash"></i></span>
+                                                </div>
+                                            </td> --}}
+                                            {{-- <td>
                                                 <input type="text" class="form-control" name="" placeholder="Label">
-                                                <span class="review-row-btn ms-2"><i class="ti ti-trash"></i></span>
-                                            </div>
-                                        </td> --}}
-                                        {{-- <td>
-                                            <input type="text" class="form-control" name="" placeholder="Label">
-                                        </td>
-                                        <td>
-                                            <div class="picker">
-                                                <input type="hidden" class="color-value" name="" value="">
-                                                <span class="review-row-btn ms-2"><i class="ti ti-trash"></i></span>
-                                            </div>
-                                        </td> --}}
-                                    </tr>
-                                </tbody>
-                            </table>
-                            <div class="mt-2">
-                                <button class="btn btn-sm btn-primary add-row-btn" type="button">Add Row</button>
-                                <button class="btn btn-sm btn-success" type="button">Save</button>
-                            </div>
+                                            </td>
+                                            <td>
+                                                <div class="picker">
+                                                    <input type="hidden" class="color-value" name="" value="">
+                                                    <span class="review-row-btn ms-2"><i class="ti ti-trash"></i></span>
+                                                </div>
+                                            </td> --}}
+                                        </tr>
+                                    </tbody>
+                                </table>
+                                <div class="mt-2">
+                                    <button class="btn btn-sm btn-primary add-row-btn" type="button">Add Row</button>
+                                    <button class="btn btn-sm btn-success save-btn" type="button">Save</button>
+                                </div>
+                            </form>
                         </div>
                     </div>
                 </div>
@@ -556,12 +559,12 @@
                 rowHtml = `
                     <tr>
                         <td>
-                            <input type="text" class="form-control label-input" name="" placeholder="Label">
+                            <input type="text" class="form-control label-input" name="label[]" placeholder="Label">
                         </td>
                         <td>
                             <div class="d-flex align-items-center gap-2">
                                 <div class="color-preview" id="${pickerId}"></div>
-                                <input type="hidden" class="color-value" data-picker-id="${pickerId}" name="" value="">
+                                <input type="hidden" class="color-value" data-picker-id="${pickerId}" name="color_value[]" value="">
                                 <span class="review-row-btn ms-2"><i class="ti ti-trash"></i></span>
                             </div>
                         </td>
@@ -572,7 +575,7 @@
                     <tr>
                         <td colspan="2">
                             <div class="d-flex justify-content-between align-items-center">
-                                <input type="text" class="form-control label-input" name="" placeholder="Label">
+                                <input type="text" class="form-control label-input" name="label[]" placeholder="Label">
                                 <span class="review-row-btn ms-2"><i class="ti ti-trash"></i></span>
                             </div>
                         </td>
@@ -625,12 +628,12 @@
                     rowHtml = `
                         <tr>
                             <td>
-                                <input type="text" class="form-control label-input" name="" placeholder="Label" value="${label}">
+                                <input type="text" class="form-control label-input" name="label[]" placeholder="Label" value="${label}">
                             </td>
                             <td>
                                 <div class="d-flex align-items-center gap-2">
                                     <div class="color-preview" id="${pickerId}"></div>
-                                    <input type="hidden" class="color-value" data-picker-id="${pickerId}" name="" value="">
+                                    <input type="hidden" class="color-value" data-picker-id="${pickerId}" name="color_value[]" value="">
                                     <span class="review-row-btn ms-2"><i class="ti ti-trash"></i></span>
                                 </div>
                             </td>
@@ -641,7 +644,7 @@
                         <tr>
                             <td colspan="2">
                                 <div class="d-flex justify-content-between align-items-center">
-                                    <input type="text" class="form-control label-input" name="" placeholder="Label" value="${label}">
+                                    <input type="text" class="form-control label-input" name="label[]" placeholder="Label" value="${label}">
                                     <span class="review-row-btn ms-2"><i class="ti ti-trash"></i></span>
                                 </div>
                             </td>
@@ -667,6 +670,25 @@
                 destroyPicker($(this).attr('id'));
             });
             $accordionItem.remove();
+        })
+
+        // saving attribute
+        $(document).on('click', '.save-btn', function(e) {
+            e.preventDefault();
+            const form = $(this).closest('form');
+            const data = form.serialize();
+
+            $.ajax({
+                url: "{{ route('admin.products.attributes.store', ':id') }}".replace(':id', '{{ $product->id }}'),
+                method: "POST",
+                data: data,
+                success: function(response) {
+
+                },
+                error: function(xhr) {
+                    
+                }
+            });
         })
     })
 </script>

@@ -145,4 +145,8 @@ class ProductController extends Controller
             ProductImage::where('id', $image['id'])->update(['order' => $image['order']]);
         }
     }
+
+    function storeAttributes(Request $request) {
+        dd($request->all());
+    }
 }
