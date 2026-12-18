@@ -5,6 +5,8 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Admin\ProductStoreRequest;
 use App\Http\Requests\Admin\ProductUpdateRequest;
+use App\Models\Attribute;
+use App\Models\AttributeValue;
 use App\Models\Brand;
 use App\Models\Category;
 use App\Models\Product;
@@ -15,6 +17,7 @@ use App\Services\AlertService;
 use App\Traits\FileUploadTrait;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 
 class ProductController extends Controller
 {
@@ -146,7 +149,39 @@ class ProductController extends Controller
         }
     }
 
-    function storeAttributes(Request $request) {
-        dd($request->all());
+    function storeAttributes(Request $request, Product $product) {
+        $request->validate([
+            'attribute_name' => ['required', 'string', 'max:255'],
+            'attribute_type' => ['required', 'string', 'in:text,color'],
+        ]);
+        $attribute = new Attribute();
+        $attribute->name = $request->attribute_name;
+        $attribute->type = $request->attribute_type;
+        $attribute->save();
+        $this->addAttributesValue($attribute, $request, $product);
+        return response()->json([
+            'status' => 'success',
+            'attribute' => $attribute,
+            'message' => 'Attribute created successfully'
+        ]);
+    }
+
+    function addAttributesValue(Attribute $attribute, Request $request, Product $product) {
+        $labels = $request->label ?? [];
+        foreach ($labels as $index => $label) {
+            if (empty($label)) continue;
+            $attributeValue = new AttributeValue();
+            $attributeValue->attribute_id = $attribute->id;
+            $attributeValue->value = $label;
+            $attributeValue->color = $request->color_value[$index] ?? null;
+            $attributeValue->save();
+
+            // link to product
+            DB::table('product_attribute_values')->insert([
+                'product_id' => $product->id,
+                'attribute_id' => $attribute->id,
+                'attribute_value_id' => $attributeValue->id,
+            ]);
+        }
     }
 }
