@@ -232,7 +232,7 @@
                             <div class="col-md-12">
                                 <div class="mb-3">
                                     <div class="accordion" id="attribute">
-
+                                        @include('admin.product.partials.attribute', ['attributesValues' => $attributesValues, 'product' => $product])
                                     </div>
                                     <button class="btn btn-primary mt-3" type="button" id="add-attribute-btn">Add Attribute</button>
                                 </div>
@@ -686,7 +686,7 @@
 
                 },
                 error: function(xhr) {
-                    
+
                 }
             });
         })

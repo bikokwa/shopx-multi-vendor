@@ -19,4 +19,28 @@ class Product extends Model
     function images(): HasMany {
         return $this->hasMany(ProductImage::class)->orderBy('order');
     }
+
+    function attributes(): BelongsToMany {
+        return $this->belongsToMany(Attribute::class, 'product_attribute_values')
+            ->withPivot('attribute_value_id');
+    }
+
+    function attributeValues(): BelongsToMany {
+        return $this->belongsToMany(AttributeValue::class, 'product_attribute_values')
+            ->withPivot('attribute_id');
+    }
+
+    function attributeWithValues(): BelongsToMany {
+        return $this->belongsToMany(Attribute::class, 'product_attribute_values')
+            ->distinct()
+            ->orderBy('id', 'asc')
+            ->with(['values' => function ($query) {
+                $query->whereIn('id', function ($subQuery) {
+                    $subQuery->select('attribute_value_id')
+                        ->from('product_attribute_values')
+                        ->where('product_id', $this->id)
+                        ->orderBy('id', 'asc');
+                });
+            }]);
+    }
 }

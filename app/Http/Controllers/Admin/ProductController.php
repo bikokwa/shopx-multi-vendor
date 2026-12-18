@@ -78,7 +78,9 @@ class ProductController extends Controller
         $brands = Brand::select(['name', 'id'])->where('is_active', 1)->get();
         $tags = Tag::where('is_active', 1)->get();
         $categories = Category::getNested();
-        return view('admin.product.edit', compact('product', 'productCategoryIds', 'productTagIds', 'stores', 'brands', 'tags', 'categories'));
+        $attributesValues = $product?->attributeWithValues ?? [];
+        dd($attributesValues);
+        return view('admin.product.edit', compact('product', 'productCategoryIds', 'productTagIds', 'stores', 'brands', 'tags', 'categories', 'attributesValues'));
     }
 
     function update(ProductUpdateRequest $request, int $id) {
